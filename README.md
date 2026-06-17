@@ -67,7 +67,7 @@ There are two kinds of weights, in two homes:
 
   | Checkpoint | Example / extension | Steps |
   |---|---|---|
-  | [`gaussian_toy.pt`](https://huggingface.co/lacerbi/nanoACE/resolve/main/gaussian_toy.pt) | Gaussian ACEP | 80k |
+  | [`gaussian_toy.pt`](https://huggingface.co/lacerbi/nanoACE/resolve/main/gaussian_toy.pt) | Gaussian ACEP | 320k |
   | [`gp1d.pt`](https://huggingface.co/lacerbi/nanoACE/resolve/main/gp1d.pt) | GP-1D | 200k |
   | [`sbi_sir.pt`](https://huggingface.co/lacerbi/nanoACE/resolve/main/sbi_sir.pt) | SIR SBI | 100k |
   | [`bo1d.pt`](https://huggingface.co/lacerbi/nanoACE/resolve/main/bo1d.pt) | BO-1D | 200k |
