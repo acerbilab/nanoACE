@@ -19,6 +19,7 @@ export const GAUSSIAN = {
   Y_VIEW: [-3.5, 3.5] as [number, number],
   Y_NORMAL: [-1.5, 1.5] as [number, number],
   Y_OOD: 3.0,
+  MAX_CONTEXT_HINT: 16, // training max_context; more observations = soft OOD hint
   BINS: 80, // latent grid + oracle 2D grid resolution (per axis)
   Y_POINTS: 161, // predictive-density resolution over y
   NU_RANGE: [2, 1000] as [number, number], // Beta concentration slider (log scale)

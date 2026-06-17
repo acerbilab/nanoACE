@@ -260,8 +260,12 @@ export async function mountGaussian(el: HTMLElement): Promise<void> {
     const muUnit = clampBetaUnit((muMean - muRange[0]) / (muRange[1] - muRange[0]));
     const lsUnit = clampBetaUnit((lsMean - lsRange[0]) / (lsRange[1] - lsRange[0]));
 
+    const reasons: string[] = [];
     const nFar = yObs.filter((y) => Math.abs(y) > GAUSSIAN.Y_OOD).length;
-    const warning = nFar ? `${nFar} observation(s) beyond training y-range (|y| > ${GAUSSIAN.Y_OOD})` : "";
+    if (nFar) reasons.push(`${nFar} observation(s) beyond training y-range (|y| > ${GAUSSIAN.Y_OOD})`);
+    if (yObs.length > GAUSSIAN.MAX_CONTEXT_HINT)
+      reasons.push(`${yObs.length} observations (training used <= ${GAUSSIAN.MAX_CONTEXT_HINT})`);
+    const warning = reasons.length ? `Out of training distribution: ${reasons.join(" / ")}` : "";
 
     const params = { yObs, muUnit, muNu, lsUnit, lsNu };
     const ace = gaussInfer(model, params, grids);
