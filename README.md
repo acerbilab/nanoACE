@@ -65,17 +65,17 @@ There are two kinds of weights, in two homes:
   [`lacerbi/nanoACE`](https://huggingface.co/lacerbi/nanoACE). Each loads straight
   back into its example script:
 
-  | Checkpoint | Example / extension | Steps |
-  |---|---|---|
-  | [`gaussian_toy.pt`](https://huggingface.co/lacerbi/nanoACE/resolve/main/gaussian_toy.pt) | Gaussian ACEP | 320k |
-  | [`gp1d.pt`](https://huggingface.co/lacerbi/nanoACE/resolve/main/gp1d.pt) | GP-1D | 200k |
-  | [`sbi_sir.pt`](https://huggingface.co/lacerbi/nanoACE/resolve/main/sbi_sir.pt) | SIR SBI | 100k |
-  | [`bo1d.pt`](https://huggingface.co/lacerbi/nanoACE/resolve/main/bo1d.pt) | BO-1D | 200k |
-  | [`gp1d_arbuffer.pt`](https://huggingface.co/lacerbi/nanoACE/resolve/main/gp1d_arbuffer.pt) | [arbuffer](extensions/arbuffer/README.md) | 200k |
-  | [`gp1d_aline.pt`](https://huggingface.co/lacerbi/nanoACE/resolve/main/gp1d_aline.pt) | [aline](extensions/aline/README.md) | 35k |
+  | Checkpoint                                                                                 | Example / extension                       | Steps |
+  | ------------------------------------------------------------------------------------------ | ----------------------------------------- | ----- |
+  | [`gaussian_toy.pt`](https://huggingface.co/lacerbi/nanoACE/resolve/main/gaussian_toy.pt)   | Gaussian ACEP                             | 320k  |
+  | [`gp1d.pt`](https://huggingface.co/lacerbi/nanoACE/resolve/main/gp1d.pt)                   | GP-1D                                     | 200k  |
+  | [`sbi_sir.pt`](https://huggingface.co/lacerbi/nanoACE/resolve/main/sbi_sir.pt)             | SIR SBI                                   | 100k  |
+  | [`bo1d.pt`](https://huggingface.co/lacerbi/nanoACE/resolve/main/bo1d.pt)                   | BO-1D                                     | 200k  |
+  | [`gp1d_arbuffer.pt`](https://huggingface.co/lacerbi/nanoACE/resolve/main/gp1d_arbuffer.pt) | [arbuffer](extensions/arbuffer/README.md) | 200k  |
+  | [`gp1d_aline.pt`](https://huggingface.co/lacerbi/nanoACE/resolve/main/gp1d_aline.pt)       | [aline](extensions/aline/README.md)       | 35k   |
 
   Fetching one needs only the optional `huggingface_hub` (`pip install
-  huggingface_hub` — the core stays torch-only; this is never required to read,
+huggingface_hub` — the core stays torch-only; this is never required to read,
   run, or train):
 
   ```python
@@ -481,3 +481,4 @@ at the University of Helsinki, with extensive assistance from AI coding agents
 of Finland](https://www.aka.fi/en/) (Flagship programme: Finnish Center for Artificial Intelligence FCAI;
 and grants 358980 and 356498) and by the research environment provided by [ELLIS
 Institute Finland](https://www.ellisinstitute.fi/).
+We also thank CSC-IT Center for Science, Finland, for the computational and data storage resources provided.
