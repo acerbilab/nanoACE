@@ -48,7 +48,6 @@ BETA_RANGE = (0.1, 0.8)
 GAMMA_RANGE = (0.04, 0.4)
 I0 = 0.01
 T_MAX = 40.0
-T_OBS = 25
 FINE_STEPS = 400
 SIGMA_OBS = 0.02
 DATA_LOC = 0.2
@@ -230,11 +229,24 @@ def _interp(fine_t: torch.Tensor, i_fine: torch.Tensor, times: torch.Tensor) -> 
     return i0 + (i1 - i0) * w[None, :]
 
 
-def integrate_sir(beta: torch.Tensor, gamma: torch.Tensor, times: torch.Tensor) -> torch.Tensor:
-    """Infected fraction at native `times` for each `(beta, gamma)`, shape (B, T)."""
+def _interp_batched(fine_t: torch.Tensor, i_fine: torch.Tensor, times: torch.Tensor) -> torch.Tensor:
+    """Linear interpolation with per-row query times.
 
-    fine_t, i_fine = _integrate_fine(beta, gamma)
-    return _interp(fine_t, i_fine, times)
+    Like `_interp`, but `times` has shape `(B, T)` -- independent observation times
+    per batch row -- instead of one shared `(T,)` vector. `fine_t` is the shared 1-D
+    fine grid and `i_fine` is `(B, N)`. Returns `(B, T)`. The online sampler uses this
+    so every row sees continuous (non-lattice) times; the oracle and fixed diagnostic
+    keep the shared-time `_interp`.
+    """
+
+    times = times.double().clamp(float(fine_t[0]), float(fine_t[-1]))
+    idx = torch.searchsorted(fine_t, times).clamp(1, fine_t.numel() - 1)
+    t0 = fine_t[idx - 1]
+    t1 = fine_t[idx]
+    w = ((times - t0) / (t1 - t0)).clamp(0.0, 1.0)
+    i0 = torch.gather(i_fine, 1, idx - 1)
+    i1 = torch.gather(i_fine, 1, idx)
+    return i0 + (i1 - i0) * w
 
 
 def _prior_pair(kind: str) -> tuple[tuple[float, float], tuple[float, float]]:
@@ -260,17 +272,20 @@ def sample_sir_batch(
 ) -> SIRBatch:
     """Sample one online SIR training batch.
 
-    Each element observes the epidemic at the fixed `T_OBS` evenly spaced times,
-    then a random permutation splits those points into context and data targets
-    (so the split is varied, like the random GP locations in `gp1d.py`). Both
-    rate latents always appear in context as Beta PRIOR tokens; the shared mixture DGP
-    (`sample_reveal_mask`, P(reveal anything) = `latent_context_prob`) reveals a subset
-    of them as zero-spread (known) tokens; non-revealed latents keep their Beta prior
-    and are queried.
+    Each element observes the epidemic at `max_context + data_targets` independent times
+    drawn uniformly over `[0, T_MAX]` (continuous, not a fixed lattice), so any time the
+    playground or the fixed diagnostic can query is in-distribution. The first
+    `max_context` columns are candidate context points (a per-row `n_ctx` keeps a random
+    active subset); the rest are data targets. Both rate latents always appear in context
+    as Beta PRIOR tokens; the shared mixture DGP (`sample_reveal_mask`,
+    P(reveal anything) = `latent_context_prob`) reveals a subset of them as zero-spread
+    (known) tokens; non-revealed latents keep their Beta prior and are queried.
     """
 
-    if max_context + data_targets > T_OBS:
-        raise ValueError(f"max_context + data_targets must be <= T_OBS ({T_OBS})")
+    if max_context < 1 or data_targets < 1:
+        # data_targets >= 1 keeps a data-y target active even when both rate latents
+        # are revealed, so a reveal-all row never becomes an all-masked target.
+        raise ValueError("max_context and data_targets must each be >= 1")
     device = torch.device(device)
 
     beta_unit, beta_nu = sample_prior_params((batch_size,), device=device)
@@ -280,23 +295,22 @@ def sample_sir_batch(
     beta_internal = encode_value(vars_[1], beta)
     gamma_internal = encode_value(vars_[2], gamma)
 
-    times = torch.linspace(0.0, T_MAX, T_OBS, device=device)
-    i_traj = integrate_sir(beta.detach().cpu(), gamma.detach().cpu(), times.detach().cpu())
-    i_traj = i_traj.float().to(device)
-    y_native = i_traj + sigma_obs * torch.randn(batch_size, T_OBS, device=device)
+    # Per-row continuous observation times over [0, T_MAX] (not a fixed lattice).
+    total = max_context + data_targets
+    fine_t, i_fine = _integrate_fine(beta.detach().cpu(), gamma.detach().cpu())
+    times = torch.rand(batch_size, total, device=device) * T_MAX
+    i_traj = _interp_batched(fine_t, i_fine, times.detach().cpu()).float().to(device)
+    y_native = i_traj + sigma_obs * torch.randn(batch_size, total, device=device)
 
-    perm = torch.argsort(torch.rand(batch_size, T_OBS, device=device), dim=1)
-    t_perm = times[perm]
-    y_perm = torch.gather(y_native, 1, perm)
-    x_tok = scale_time(t_perm)
-    v_tok = scale_value(y_perm)
+    x_tok = scale_time(times)
+    v_tok = scale_value(y_native)
 
     ctx_data_slice = slice(0, max_context)
-    tgt_data_slice = slice(max_context, max_context + data_targets)
-    t_ctx = t_perm[:, ctx_data_slice]
-    y_ctx = y_perm[:, ctx_data_slice]
-    t_tgt = t_perm[:, tgt_data_slice]
-    y_tgt = y_perm[:, tgt_data_slice]
+    tgt_data_slice = slice(max_context, total)
+    t_ctx = times[:, ctx_data_slice]
+    y_ctx = y_native[:, ctx_data_slice]
+    t_tgt = times[:, tgt_data_slice]
+    y_tgt = y_native[:, tgt_data_slice]
 
     n_ctx = torch.randint(min_context, max_context + 1, (batch_size,), device=device)
     ar = torch.arange(max_context, device=device)[None, :]
