@@ -26,8 +26,8 @@ point to the ALINE project page. Paper markdown vendored into
 
 Reference: Huang, Wen, Bharti, Kaski & Acerbi (2025), *ALINE: Joint Amortization for
 Bayesian Inference and Active Data Acquisition* (NeurIPS 2025). Extension under
-`extensions/aline/` (see `extensions/aline/DEVLOG.md` and `docs/plans/PLAN-aline.md`);
-playground precedent: `docs/plans/PLAN-arbuffer-playground.md` (the AR-buffer tab is the
+`extensions/aline/` (see `extensions/aline/DEVLOG.md` and `docs/plans/aline/PLAN-aline.md`);
+playground precedent: `docs/plans/arbuffer/PLAN-arbuffer-playground.md` (the AR-buffer tab is the
 template for porting an extension model + animated stepping + local-only weights).
 
 Interaction design resolved in discussion 2026-06-12 (recorded in Design decisions
@@ -58,7 +58,7 @@ Boundary; these tracker ticks) fixed]
       paragraph mention (inline, after arbuffer)
 - [x] root `DEVLOG.md`: dated pointer entry for the extension (what/why in a few
       sentences; pointers to local DEVLOG + PLAN-aline; no results duplication)
-- [x] `docs/plans/PLAN-aline.md`: status header updated (phases 1–4 + 6-docs state),
+- [x] `docs/plans/aline/PLAN-aline.md`: status header updated (phases 1–4 + 6-docs state),
       Phase 6 items ticked as they land. Its trailing "`/doublecheck` pass" sub-item
       is owned here as a **docs-focused** pass over the Phase 1 surface (the
       implementation itself already had the Phase 4.5 three-reviewer pass)
@@ -406,7 +406,7 @@ out_proj.weight,out_proj.bias}`, `policy_blocks.{i}.mlp.{0,2}.{weight,bias}`,
 - Root `DEVLOG.md` — two dated entries total: extension pointer (Phase 1), tab
   pointer (Phase 6). Root `README.md`/`AGENTS.md` — extension mention in Phase 1;
   tab mention updated in Phase 6.
-- `docs/plans/PLAN-aline.md` — Phase 6 ticks + status header; this plan's tracker.
+- `docs/plans/aline/PLAN-aline.md` — Phase 6 ticks + status header; this plan's tracker.
 
 ## Open questions (defaults set; flag disagreement)
 

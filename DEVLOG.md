@@ -128,7 +128,7 @@ canonical files: the four core examples (`gaussian_toy.pt` 320k, `gp1d.pt` 200k,
   workflow is untouched; the 5k validation checkpoint serves the tab until the
   longer fine-tune lands (then re-export + regenerate fixtures together, push
   the blob, add `gp1d_aline` to pages.yml's two lists). Plan + verification:
-  [docs/plans/PLAN-aline-playground.md](docs/plans/PLAN-aline-playground.md);
+  [docs/plans/aline/PLAN-aline-playground.md](docs/plans/aline/PLAN-aline-playground.md);
   TS deviations + eyeball notes in `extensions/aline/DEVLOG.md`.
 
 ---
@@ -148,7 +148,7 @@ canonical files: the four core examples (`gaussian_toy.pt` 320k, `gp1d.pt` 200k,
   both goal families, calibration kept); the US gap and the targeting contrasts
   remain open at that budget. Design decisions, paper deviations, and run results
   in `extensions/aline/DEVLOG.md`; plan + verification log in
-  [docs/plans/PLAN-aline.md](docs/plans/PLAN-aline.md).
+  [docs/plans/aline/PLAN-aline.md](docs/plans/aline/PLAN-aline.md).
 
 ---
 
@@ -204,7 +204,7 @@ canonical files: the four core examples (`gaussian_toy.pt` 320k, `gp1d.pt` 200k,
   **Local-only**: the temporary checkpoint is exported locally, not deployed — tab
   and tests self-skip when the blob is absent, so the four-model deploy flow is
   unchanged. Plan + verification:
-  [docs/plans/PLAN-arbuffer-playground.md](docs/plans/PLAN-arbuffer-playground.md);
+  [docs/plans/arbuffer/PLAN-arbuffer-playground.md](docs/plans/arbuffer/PLAN-arbuffer-playground.md);
   design notes in `extensions/arbuffer/DEVLOG.md`.
 
 ---
@@ -227,7 +227,7 @@ canonical files: the four core examples (`gaussian_toy.pt` 320k, `gp1d.pt` 200k,
   from the paper (zero-init gated buffer read for bit-exact warm starts, all-buffered
   curriculum under a frozen base, no positional/role embeddings), and verification live
   in `extensions/arbuffer/DEVLOG.md`; the plan + full verification log in
-  `docs/plans/PLAN-arbuffer.md`.
+  `docs/plans/arbuffer/PLAN-arbuffer.md`.
 
 ---
 

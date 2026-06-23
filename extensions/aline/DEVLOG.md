@@ -3,7 +3,7 @@
 A running log of design decisions and results for the ALINE extension. The *why*
 matters as much as the *what*; read this before changing the extension's
 architecture or scope. Repo-wide context lives in the root `DEVLOG.md`; the
-implementation plan and verification log in `docs/plans/PLAN-aline.md`.
+implementation plan and verification log in `docs/plans/aline/PLAN-aline.md`.
 
 Reference: Huang, Wen, Bharti, Kaski & Acerbi (2025), *ALINE: Joint Amortization
 for Bayesian Inference and Active Data Acquisition* (NeurIPS 2025). Paper
@@ -357,7 +357,7 @@ point, so this is the natural next axis after budget.
 ## 2026-06-12 — Playground tab (TS port; local-only against the 5k artifact)
 
 The playground gained a sixth tab running this extension in-browser (plan +
-verification: `docs/plans/PLAN-aline-playground.md`). Interaction model: a
+verification: `docs/plans/aline/PLAN-aline-playground.md`). Interaction model: a
 hidden GP function — sampled client-side by an exact float64 port of the gp1d
 DGP — answers every query; the user only chooses *where* to sample, with the
 policy's π(x | D, ξ) rendered as advice next to an uncertainty-sampling
@@ -448,7 +448,7 @@ immediate rewards), avg 1.02 s/step on the RTX 4060. Full log:
 
 ## 2026-06-12 — Initial implementation: ALINE as an ACE-native extension
 
-Implemented per `docs/plans/PLAN-aline.md` (design discussion resolved
+Implemented per `docs/plans/aline/PLAN-aline.md` (design discussion resolved
 2026-06-12; three-reviewer doublechecks on both the plan and the code).
 `aline.py` is task-agnostic (knows `ace.py`, not `gp1d.py`); the GP-1D episodes,
 RL loop, and diagnostics live in `gp1d_aline.py`.

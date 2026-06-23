@@ -70,7 +70,7 @@ is the default presentation. Temporary model: `artifacts/gp1d_arbuffer_k128.pt`
 later by re-running export + parity together — no tab code change.
 
 Reference: Hassan et al. (2026); `extensions/arbuffer/` (model + local DEVLOG);
-`docs/plans/PLAN-arbuffer.md` (extension plan, COMPLETE). Playground conventions:
+`docs/plans/arbuffer/PLAN-arbuffer.md` (extension plan, COMPLETE). Playground conventions:
 `playground/README.md`, `parity.py`, the GP tab (`src/gp/`).
 
 ## Progress tracker

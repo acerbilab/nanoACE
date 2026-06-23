@@ -3,7 +3,7 @@
 Local design log for the AR-buffer extension. Same spirit as the root
 `DEVLOG.md` (the *why* matters as much as the *what*), scoped to this folder.
 The root DEVLOG only points here; the implementation plan with the full
-verification log is `docs/plans/PLAN-arbuffer.md`.
+verification log is `docs/plans/arbuffer/PLAN-arbuffer.md`.
 
 Reference: Hassan et al. (2026), *Efficient Autoregressive Inference for
 Transformer Probabilistic Models* (ICLR 2026) — "the paper" below.
@@ -113,7 +113,7 @@ Transformer Probabilistic Models* (ICLR 2026) — "the paper" below.
 
 ## 2026-06-11 — Playground tab (TS port of the incremental sampler)
 
-Plan + verification log: `docs/plans/PLAN-arbuffer-playground.md`. The playground
+Plan + verification log: `docs/plans/arbuffer/PLAN-arbuffer-playground.md`. The playground
 (`playground/src/arbuf/` + `playground/src/ace/buffered.ts`) now runs this model
 in the browser: context encoded once, a few coherent joint draws decoded
 against the cache (animated), with the diagonal band and independent marginal
